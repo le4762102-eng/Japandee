@@ -1,0 +1,37 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Sóng Nhạc</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#080a14;--card:#141829;--line:#262c48;--cy:#00e5ff;--vi:#8b5cf6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:#eef1ff;font:15px system-ui;padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+header{position:sticky;top:0;z-index:2;background:var(--bg);padding:env(safe-area-inset-top) 12px 0;border-bottom:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+h1{margin:0;font-size:19px}small{display:block;color:var(--cy);font-size:12px}
+canvas{display:block;margin:auto;max-width:100%;max-height:36vh;border-radius:14px;border:1px solid var(--line);background:#000}
+button,.file,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.row{display:flex;gap:10px;align-items:center;margin-top:10px}
+#play{width:58px;height:46px;padding:0;border:0;border-radius:23px;background:var(--cy);color:#001018;font-weight:700}
+#rec{border:0;background:linear-gradient(110deg,var(--cy),var(--vi));color:#050714;font-weight:800;padding:11px 22px}
+#tabs{overflow-x:auto;padding-bottom:10px;scrollbar-width:none}#tabs button{white-space:nowrap}
+#tabs .on{border-color:var(--cy);color:var(--cy);background:#0b2b38;font-weight:700}
+.scroll{overflow-x:auto;scrollbar-width:none}#looks{margin:0}#looks button,#dice{white-space:nowrap;padding:7px 12px;border-radius:20px}
+canvas{box-shadow:0 0 calc(12px + var(--beat,0)*30px) rgba(0,229,255,calc(.2 + var(--beat,0)*.6))}
+#rec,#play{transform:scale(calc(1 + var(--beat,0)*.07))}h1{background:linear-gradient(90deg,var(--cy),var(--vi),#ff5fa8);-webkit-background-clip:text;color:transparent}h1 small{color:var(--cy)}
+#msg{margin:10px 14px 0;color:#8d96b8;font-size:13px}
+section{display:none;margin:10px 12px;gap:10px;grid-template-columns:1fr 1fr}section.show{display:grid}
+label.f,.file{grid-column:1/-1}
+label.f{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600}
+label.f textarea,label.f select{background:var(--bg);width:100%}textarea{min-height:76px}
+.file{grid-column:auto;text-align:center;font-weight:700;color:var(--cy);border-style:dashed;padding:16px 8px}
+.file:only-of-type{grid-column:1/-1}.file input{display:none}
+input[type=range]{-webkit-appearance:none;width:100%;height:28px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--cy)}
+input[type=color]{width:100%;height:38px;border:0;background:none}
+</style></head><body>
+<header><div class="bar"><h1>Sóng Nhạc<small>Video nhạc nhảy theo beat</small></h1><button id="rec">Xuất</button></div>
+<canvas id="c"></canvas>
+<div class="row"><button id="play">Phát</button><input id="seek" type="range" max="1000" value="0" aria-label="Tua"></div>
+<div class="row scroll"><button id="dice">🎲</button><div class="row" id="looks"></div></div><div class="row" id="tabs"></div></header>
+<p id="msg">Chọn nhạc ở tab Nhạc.</p>
+<main id="panels"></main><script src="app.js"></script></body></html>
