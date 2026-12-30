@@ -1,0 +1,15 @@
+name: BeatSong
+targets:
+  BeatSong:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources: [App]
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Sóng Nhạc
+        UILaunchScreen: {}
+        NSPhotoLibraryAddUsageDescription: Cho phép lưu video vào Ảnh.
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.beatsong
