@@ -8,3 +8,7 @@ workflows:
       - mkdir Payload && cp -R build/Release-iphoneos/BeatSong.app Payload/ && zip -r BeatSong.ipa Payload
     artifacts:
       - BeatSong.ipa
+        publishing:
+      email:
+    recipients:
+          - le4762102@gmail.com
