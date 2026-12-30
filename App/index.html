@@ -1,0 +1,18 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Sóng Nhạc</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0b0d1c;color:#eef;font:15px system-ui;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{position:sticky;top:0;background:#0b0d1c;padding:env(safe-area-inset-top) 10px 8px;z-index:1}
+canvas{display:block;margin:auto;max-width:100%;max-height:45vh;background:#000;border-radius:10px}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px;overflow-x:auto}
+button,.file,select,textarea{font:inherit;color:#eef;background:#191d38;border:1px solid #333a66;border-radius:9px;padding:9px 12px;white-space:nowrap}
+.on,#rec{background:#00c8e6;color:#001;border-color:#00c8e6}
+#seek{flex:1}input[type=range]{width:100%}.file input{display:none}
+section{display:none;padding:10px;gap:12px}section.show{display:grid}label.f{display:grid;gap:5px}
+#msg{margin:6px 0 0;min-height:1.3em;color:#9ab}
+</style></head><body>
+<header><canvas id="c"></canvas>
+<div class="row"><button id="play">Phát</button><input id="seek" type="range" max="1000" value="0"><button id="rec">Xuất</button></div>
+<div class="row" id="tabs"></div><p id="msg">Chọn nhạc ở tab Nhạc.</p></header>
+<main id="panels"></main><script src="app.js"></script></body></html>
